@@ -1,5 +1,3 @@
-[![GoDoc](https://godoc.org/github.com/jsipprell/keyctl/pgp?status.svg)](https://godoc.org/github.com/jsipprell/keyctl/pgp)
-
 # keyctl/pgp
 
 A "helper" package for use with the `golang.org/x/crypto/openpgp` package which can transparently cache private key passphrases using the
@@ -23,8 +21,8 @@ import (
   "io"
   "log"
   "golang.org/x/crypto/openpgp"
-  "github.com/jsipprell/keyctl"
-  "github.com/jsipprell/keyctl/pgp"
+  "github.com/slyngdk/keyctl"
+  "github.com/slyngdk/keyctl/pgp"
 )
 
 func decryptReader(r io.Reader, pgpKeyring openpgp.KeyRing) {
