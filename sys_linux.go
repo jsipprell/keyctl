@@ -10,6 +10,11 @@ type keyctlCommand int
 type keyId int32
 
 const (
+	syscall_keyctl   uintptr = syscall.SYS_KEYCTL
+	syscall_add_key  uintptr = syscall.SYS_ADD_KEY
+	syscall_setfsgid uintptr = syscall.SYS_SETFSGID
+)
+const (
 	keySpecThreadKeyring      keyId = -1
 	keySpecProcessKeyring     keyId = -2
 	keySpecSessionKeyring     keyId = -3
