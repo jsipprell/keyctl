@@ -192,10 +192,18 @@ func newKeyring(id keyId) (*keyring, error) {
 		return nil, errno
 	}
 
-	if id >= 0 {
-		id = keyId(r1)
-	}
-	return &keyring{id: id}, nil
+	// KEYCTL_GET_KEYRING_ID returns the keyring's serial number, which is what
+	// the returned keyring must hold. The special ids (keySpecSessionKeyring
+	// and friends, all negative) are not serial numbers: they name a keyring
+	// relative to the caller, and the kernel resolves them against the calling
+	// thread, which is cloned with its own credentials and may have joined a
+	// different session keyring. Keeping a special id here would hand back a
+	// keyring that means a different keyring on each thread that uses it, so a
+	// key added from one goroutine need not be visible from another; worse, the
+	// kernel reports a search of a keyring the caller cannot search exactly as
+	// it reports a key that is not there, so the mismatch surfaces as a
+	// spurious "key not found" rather than as an error.
+	return &keyring{id: keyId(r1)}, nil
 }
 
 func createKeyring(parent keyId, name string) (*keyring, error) {
